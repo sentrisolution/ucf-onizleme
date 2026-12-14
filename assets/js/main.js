@@ -112,115 +112,104 @@
   });
 
 
-  /* ===== Mənşət: canlı səhnə ===== */
+  /* ===== Mənşət: rəng dünyaları ===== */
   (function () {
-    var panel = document.getElementById('stage');
-    if (!panel) return;
-    var scenes = panel.querySelectorAll('.scene'), shots = panel.querySelectorAll('.shot'),
-        words = panel.querySelectorAll('.hero__word span'), tabs = panel.querySelectorAll('.tab'),
-        par = panel.querySelector('.hero__par');
+    var hero = document.getElementById('stage');
+    if (!hero) return;
+    var $ = function (s) { return hero.querySelectorAll(s); };
+    var scenes = $('.scene'), shots = $('.shot'), words = $('.hero__word span'), groups = $('.flg'), sws = $('.sw__b'), drip = hero.querySelector('.hero__drip');
+    var colors = ['#8e0f24', '#a6d6ef', '#e9a62a', '#f29466', '#b7cd72'];
+    var names = ['Nar şirəsi', 'Nar dənələri', 'Heyva şirəsi', 'Şaftalı püresi', 'Alma qurusu'];
     var reduceM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var N = scenes.length, cur = 0, DUR = 6500, elapsed = 0, last = 0, paused = false, visible = true;
-    var seedColors = [['#e0283f', '#b3122a', '#ff6b7d'], ['#ff3d55', '#c41230', '#ffd0d6'], ['#ff9a4a', '#f26b1d', '#ffd29e'], ['#8fd16a', '#e23a3a', '#f4e36b']];
-    words[0].classList.add('is-on');
+    var N = scenes.length, cur = 0, busy = false, timer = null, paused = false, DUR = 7000;
+    words[0].classList.add('is-on'); groups[0].classList.add('is-on');
 
+    function setOn(list, i, prev) {
+      list.forEach(function (el, k) { el.classList.toggle('is-on', k === i); el.classList.toggle('is-out', k === prev); });
+    }
     function go(i) {
-      if (i === cur) return;
-      var prev = cur; cur = (i + N) % N; elapsed = 0;
-      panel.dataset.scene = cur;
-      scenes.forEach(function (s, k) {
-        s.classList.toggle('is-on', k === cur);
-        s.classList.toggle('is-out', k === prev);
-        s.setAttribute('aria-hidden', k === cur ? 'false' : 'true');
-        var a = s.querySelector('a'); if (a) a.tabIndex = k === cur ? 0 : -1;
-      });
-      shots.forEach(function (s, k) { s.classList.toggle('is-on', k === cur); s.classList.toggle('is-out', k === prev); });
-      words.forEach(function (w, k) { w.classList.toggle('is-on', k === cur); });
-      tabs.forEach(function (t, k) {
-        t.classList.toggle('is-on', k === cur);
-        t.setAttribute('aria-selected', k === cur ? 'true' : 'false');
-        t.querySelector('.ring').style.strokeDashoffset = 100.5;
-      });
-      setTimeout(function () { scenes[prev].classList.remove('is-out'); shots[prev].classList.remove('is-out'); }, 900);
+      i = (i + N) % N;
+      if (i === cur || busy) return;
+      busy = true;
+      var prev = cur; cur = i;
+      setOn(scenes, cur, prev); setOn(shots, cur, prev); setOn(words, cur, -1); setOn(groups, cur, -1);
+      scenes.forEach(function (s, k) { s.setAttribute('aria-hidden', k === cur ? 'false' : 'true'); });
+      sws.forEach(function (b, k) { b.classList.toggle('is-on', k === cur); b.setAttribute('aria-selected', k === cur ? 'true' : 'false'); });
+      document.getElementById('bName').textContent = names[cur];
+      var done = function () {
+        hero.dataset.scene = cur;
+        hero.style.backgroundColor = '';
+        drip.classList.remove('run');
+        busy = false;
+        setTimeout(function () { scenes[prev].classList.remove('is-out'); shots[prev].classList.remove('is-out'); }, 600);
+      };
+      if (reduceM) { done(); return; }
+      hero.style.backgroundColor = colors[prev];
+      drip.style.setProperty('--dc', colors[cur]);
+      void drip.offsetWidth;
+      drip.classList.add('run');
+      setTimeout(done, 1000);
+      // mətn rəngi örtük enəndə dəyişsin
+      setTimeout(function () { hero.dataset.scene = cur; }, 380);
     }
-    tabs.forEach(function (t, k) { t.addEventListener('click', function () { go(k); }); });
+    function restart() { clearInterval(timer); if (!reduceM) timer = setInterval(function () { if (!paused && !document.hidden) go(cur + 1); }, DUR); }
+    restart();
 
-    /* avtomatik keçid + dairəvi göstərici */
-    function loop(ts) {
-      var dt = last ? ts - last : 0; last = ts;
-      if (!paused && visible && !reduceM) {
-        elapsed += dt;
-        tabs[cur].querySelector('.ring').style.strokeDashoffset = 100.5 * (1 - Math.min(elapsed / DUR, 1));
-        if (elapsed >= DUR) go(cur + 1);
-      }
-      requestAnimationFrame(loop);
-    }
-    requestAnimationFrame(loop);
-    panel.addEventListener('mouseenter', function () { paused = true; });
-    panel.addEventListener('mouseleave', function () { paused = false; });
-    panel.addEventListener('focusin', function () { paused = true; });
-    panel.addEventListener('focusout', function () { paused = false; });
-
-    /* barmaqla sürüşdürmə */
-    var sx = null, sy = 0;
-    panel.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
-    panel.addEventListener('touchend', function (e) {
-      if (sx === null) return;
-      var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
-      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) go(cur + (dx < 0 ? 1 : -1));
-      sx = null;
+    sws.forEach(function (b, k) { b.addEventListener('click', function () { go(k); restart(); }); });
+    $('.arr').forEach(function (a) { a.addEventListener('click', function () { go(cur + (+a.dataset.d)); restart(); }); });
+    hero.addEventListener('mouseenter', function () { paused = true; });
+    hero.addEventListener('mouseleave', function () { paused = false; });
+    hero.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { go(cur + 1); restart(); }
+      if (e.key === 'ArrowLeft') { go(cur - 1); restart(); }
     });
 
-    /* siçana görə dərinlik effekti */
-    var mx = 0, my = 0;
+    /* dartıb sürüşdürmə (siçan və barmaq) */
+    var sx = null, sy = 0;
+    hero.addEventListener('pointerdown', function (e) { if (e.target.closest('button,a,.build')) return; sx = e.clientX; sy = e.clientY; });
+    window.addEventListener('pointerup', function (e) {
+      if (sx === null) return;
+      var dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) { go(cur + (dx < 0 ? 1 : -1)); restart(); }
+    });
+
+    /* dərinlik effekti */
     if (!reduceM && window.matchMedia('(pointer: fine)').matches) {
-      panel.addEventListener('mousemove', function (e) {
-        var r = panel.getBoundingClientRect();
-        mx = (e.clientX - r.left) / r.width - .5; my = (e.clientY - r.top) / r.height - .5;
-        par.style.transform = 'translate(' + (mx * -22) + 'px,' + (my * -16) + 'px) rotate(' + (mx * -3) + 'deg)';
+      var raf = 0;
+      hero.addEventListener('mousemove', function (e) {
+        if (raf) return;
+        raf = requestAnimationFrame(function () {
+          var r = hero.getBoundingClientRect();
+          hero.style.setProperty('--px', ((e.clientX - r.left) / r.width - .5).toFixed(3));
+          hero.style.setProperty('--py', ((e.clientY - r.top) / r.height - .5).toFixed(3));
+          raf = 0;
+        });
       });
-      panel.addEventListener('mouseleave', function () { mx = my = 0; par.style.transform = ''; });
+      hero.addEventListener('mouseleave', function () { hero.style.setProperty('--px', 0); hero.style.setProperty('--py', 0); });
     }
 
-    /* uçuşan nar dənələri */
-    var cv = document.getElementById('seeds'), ctx = cv.getContext('2d'), W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2), seeds = [];
-    function size() { var r = panel.getBoundingClientRect(); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
-    function mk(rand) {
-      var z = Math.random();
-      return { x: Math.random() * W, y: rand ? Math.random() * H : H + 20, z: z, s: 4 + z * 9, vy: .15 + z * .45, ph: Math.random() * 6.28, rot: Math.random() * 6.28, vr: (Math.random() - .5) * .01, c: Math.floor(Math.random() * 3) };
-    }
-    function seed(p, col) {
-      ctx.save(); ctx.translate(p.x + mx * -40 * p.z, p.y + my * -30 * p.z); ctx.rotate(p.rot);
-      ctx.globalAlpha = .25 + p.z * .55;
-      ctx.fillStyle = col;
-      ctx.beginPath(); ctx.moveTo(0, -p.s);
-      ctx.bezierCurveTo(p.s * .9, -p.s * .5, p.s * .75, p.s * .8, 0, p.s);
-      ctx.bezierCurveTo(-p.s * .75, p.s * .8, -p.s * .9, -p.s * .5, 0, -p.s);
-      ctx.fill();
-      ctx.globalAlpha *= .55; ctx.fillStyle = '#fff';
-      ctx.beginPath(); ctx.ellipse(-p.s * .25, -p.s * .3, p.s * .16, p.s * .3, -.4, 0, 6.28); ctx.fill();
-      ctx.restore();
-    }
-    function frame() {
-      if (visible && !document.hidden) {
-        ctx.clearRect(0, 0, W, H);
-        var pal = seedColors[cur];
-        seeds.forEach(function (p, i) {
-          p.y -= p.vy; p.ph += .012; p.x += Math.sin(p.ph) * .25; p.rot += p.vr;
-          if (p.y < -30) seeds[i] = mk(false);
-          seed(p, pal[p.c]);
-        });
-      }
-      requestAnimationFrame(frame);
-    }
-    if (!reduceM) {
-      size();
-      var count = W < 700 ? 22 : 46;
-      for (var i = 0; i < count; i++) seeds.push(mk(true));
-      window.addEventListener('resize', size);
-      requestAnimationFrame(frame);
-    }
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(panel);
+    /* sorğu paneli */
+    var qty = 1, cart = [];
+    hero.querySelectorAll('.seg').forEach(function (g) {
+      g.addEventListener('click', function (e) {
+        var b = e.target.closest('button'); if (!b) return;
+        g.querySelectorAll('button').forEach(function (x) { x.classList.toggle('is-on', x === b); });
+      });
+    });
+    hero.querySelectorAll('.step-n button').forEach(function (b) {
+      b.addEventListener('click', function () { qty = Math.max(1, Math.min(99, qty + (+b.dataset.d))); document.getElementById('bQty').textContent = qty; });
+    });
+    document.getElementById('bAdd').addEventListener('click', function () {
+      var pick = function (n) { return hero.querySelector('.seg[data-name="' + n + '"] .is-on').textContent; };
+      cart.push(names[cur] + ' (' + qty + ' partiya, ' + pick('who') + ', ' + pick('vol') + ', ' + pick('geo') + ')');
+      var list = document.getElementById('bList');
+      list.hidden = false;
+      list.innerHTML = 'Sorğuda ' + cart.length + ' məhsul. <a href="#emekdasliq">Sorğunu tamamla</a>';
+      var msg = document.querySelector('#form textarea');
+      if (msg) msg.value = cart.join('\n');
+      this.textContent = 'Əlavə olundu';
+      var btn = this; setTimeout(function () { btn.textContent = 'Sorğuya əlavə et'; }, 1400);
+    });
   })();
 
   document.getElementById('yr').textContent = new Date().getFullYear();

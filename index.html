@@ -42,64 +42,147 @@
 
 <main id="main">
 
-  <!-- HERO: canlı səhnə -->
-  <section class="hero" aria-roledescription="karusel" aria-label="UCF məhsulları">
-    <div class="hero__panel" id="stage" data-scene="0">
-      <canvas class="hero__seeds" id="seeds" aria-hidden="true"></canvas>
-      <div class="hero__word" aria-hidden="true">
-        <div class="hero__word-track"><span data-w="0">NAR</span><span data-w="1">DƏNƏ</span><span data-w="2">PÜRE</span><span data-w="3">ALMA</span></div>
+  <!-- HERO: rəng dünyaları -->
+  <section class="hero" id="stage" data-scene="0" aria-roledescription="karusel" aria-label="UCF məhsulları">
+    <div class="hero__drip" aria-hidden="true"><svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 0h1440v38c-22 0-26 30-48 30s-24-30-50-30h-120c-26 0-24 64-50 64s-24-64-50-64H900c-24 0-26 42-52 42s-26-42-52-42H560c-26 0-24 76-52 76s-26-76-52-76H260c-24 0-24 34-48 34s-24-34-48-34H96c-22 0-22 52-46 52S26 38 0 38z"/></svg></div>
+
+    <div class="hero__word" aria-hidden="true">
+      <span data-i="0" style="--len:3">NAR</span>
+      <span data-i="1" style="--len:3">BUZ</span>
+      <span data-i="2" style="--len:5">HEYVA</span>
+      <span data-i="3" style="--len:7">ŞAFTALI</span>
+      <span data-i="4" style="--len:4">ALMA</span>
+    </div>
+
+    <div class="hero__fl" aria-hidden="true">
+      <div class="flg" data-i="0">
+        <img src="assets/img/fl/aril2.webp" alt="" style="--x:36%;--y:9%;--w:56px;--r:-20deg;--d:.6">
+        <img src="assets/img/fl/aril1.webp" alt="" style="--x:68%;--y:72%;--w:44px;--r:30deg;--d:1">
+        <img src="assets/img/fruit-pomegranate.webp" alt="" style="--x:62%;--y:8%;--w:130px;--r:14deg;--d:.4">
+        <img class="blur" src="assets/img/fruit-pomegranate.webp" alt="" style="--x:-4%;--y:70%;--w:300px;--r:-12deg;--d:1.6">
+        <img src="assets/img/fl/aril2.webp" alt="" style="--x:58%;--y:30%;--w:30px;--r:60deg;--d:.3">
       </div>
-
-      <div class="wrap hero__grid">
-        <div class="hero__copy">
-          <h1 class="sr">UCF, Ucar Konserv Fabriki və Ujar nar məhsulları</h1>
-          <div class="scenes">
-            <article class="scene is-on" data-i="0">
-              <p class="scene__k"><img src="assets/img/ujar-logo-reversed.svg" alt="" width="11" height="20">Ujar | soyuq sıxılmış nar şirəsi</p>
-              <p class="scene__t"><span><span>Narın ən saf dadı,</span></span> <span><span><em>bir qurtumda.</em></span></span></p>
-              <p class="scene__d">Ucar narlarından sıxılmış, şəkərsiz, tamamilə təbii nar şirəsi.</p>
-              <a class="btn btn--cream btn--lg" href="#ujar">Ujar seriyası<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-6 6 6-6 6"/></svg></a>
-            </article>
-            <article class="scene" data-i="1" aria-hidden="true">
-              <p class="scene__k"><img src="assets/img/ujar-logo-reversed.svg" alt="" width="11" height="20">Ujar | donmuş nar dənələri</p>
-              <p class="scene__t"><span><span>Mövsüm bitir,</span></span> <span><span><em>nar qalır.</em></span></span></p>
-              <p class="scene__d">Təmizlənmiş, dondurulmuş dənələr. Açın, səpin, dadını çıxarın.</p>
-              <a class="btn btn--cream btn--lg" href="#ujar" tabindex="-1">Donmuş seriya<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-6 6 6-6 6"/></svg></a>
-            </article>
-            <article class="scene" data-i="2" aria-hidden="true">
-              <p class="scene__k">UCF | meyvə püreləri</p>
-              <p class="scene__t"><span><span>Şaftalının yumşaqlığı,</span></span> <span><span><em>bir qaşıqda.</em></span></span></p>
-              <p class="scene__d">Uşaq qidası, desert və içki istehsalı üçün təbii meyvə püreləri.</p>
-              <a class="btn btn--cream btn--lg" href="#mehsullar" tabindex="-1">Məhsul istiqamətləri<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-6 6 6-6 6"/></svg></a>
-            </article>
-            <article class="scene" data-i="3" aria-hidden="true">
-              <p class="scene__k">UCF | quru meyvələr</p>
-              <p class="scene__t"><span><span>Bağın xırtıltısı,</span></span> <span><span><em>il boyu.</em></span></span></p>
-              <p class="scene__d">Aşağı temperaturda qurudulmuş alma və digər meyvələr, əlavə şəkər olmadan.</p>
-              <a class="btn btn--cream btn--lg" href="#mehsullar" tabindex="-1">Məhsul istiqamətləri<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-6 6 6-6 6"/></svg></a>
-            </article>
-          </div>
-        </div>
-
-        <div class="hero__stage" id="stageImgs">
-          <div class="hero__plate" aria-hidden="true"></div>
-          <div class="hero__par">
-            <img class="shot shot--bottle is-on" data-i="0" src="assets/img/hero-bottle.webp" width="860" height="1242" alt="Ujar nar şirəsi butulkası, ətrafında narlar">
-            <img class="shot" data-i="1" src="assets/img/fruit-pomegranate.webp" width="760" height="663" alt="Kəsilmiş nar və dənələri" fetchpriority="low">
-            <img class="shot" data-i="2" src="assets/img/fruit-peach.webp" width="760" height="555" alt="Yetişmiş şaftalılar" fetchpriority="low">
-            <img class="shot" data-i="3" src="assets/img/fruit-apple.webp" width="760" height="528" alt="Yaşıl və qırmızı almalar" fetchpriority="low">
-          </div>
-        </div>
+      <div class="flg" data-i="1">
+        <img src="assets/img/fl/aril1.webp" alt="" style="--x:36%;--y:9%;--w:60px;--r:10deg;--d:.6">
+        <img src="assets/img/fl/aril2.webp" alt="" style="--x:70%;--y:68%;--w:50px;--r:-30deg;--d:1">
+        <img src="assets/img/fl/aril1.webp" alt="" style="--x:64%;--y:12%;--w:36px;--r:40deg;--d:.4">
+        <img class="blur" src="assets/img/fl/aril2.webp" alt="" style="--x:4%;--y:72%;--w:190px;--r:-12deg;--d:1.6">
+        <img src="assets/img/fl/aril2.webp" alt="" style="--x:60%;--y:40%;--w:26px;--r:0deg;--d:.3">
       </div>
-
-      <div class="wrap hero__tabs" role="tablist" aria-label="Məhsul seç">
-        <button class="tab is-on" role="tab" aria-selected="true" data-i="0"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16"/><circle class="ring" cx="18" cy="18" r="16"/></svg>Nar şirəsi</button>
-        <button class="tab" role="tab" aria-selected="false" data-i="1"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16"/><circle class="ring" cx="18" cy="18" r="16"/></svg>Nar dənələri</button>
-        <button class="tab" role="tab" aria-selected="false" data-i="2"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16"/><circle class="ring" cx="18" cy="18" r="16"/></svg>Pürelər</button>
-        <button class="tab" role="tab" aria-selected="false" data-i="3"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16"/><circle class="ring" cx="18" cy="18" r="16"/></svg>Quru meyvə</button>
+      <div class="flg" data-i="2">
+        <img src="assets/img/fl/apple-half.webp" alt="" style="--x:36%;--y:9%;--w:120px;--r:-18deg;--d:.6">
+        <img src="assets/img/fl/peach-half.webp" alt="" style="--x:70%;--y:66%;--w:130px;--r:20deg;--d:1">
+        <img src="assets/img/fruit-apple.webp" alt="" style="--x:63%;--y:8%;--w:130px;--r:10deg;--d:.4">
+        <img class="blur" src="assets/img/fl/apple-half.webp" alt="" style="--x:-3%;--y:70%;--w:260px;--r:24deg;--d:1.6">
+      </div>
+      <div class="flg" data-i="3">
+        <img src="assets/img/fl/peach-half.webp" alt="" style="--x:36%;--y:9%;--w:130px;--r:-14deg;--d:.6">
+        <img src="assets/img/fl/raspberry.webp" alt="" style="--x:70%;--y:68%;--w:90px;--r:18deg;--d:1">
+        <img src="assets/img/fl/peach-half.webp" alt="" style="--x:64%;--y:10%;--w:100px;--r:160deg;--d:.4">
+        <img class="blur" src="assets/img/fl/peach-half.webp" alt="" style="--x:-4%;--y:68%;--w:300px;--r:30deg;--d:1.6">
+      </div>
+      <div class="flg" data-i="4">
+        <img src="assets/img/fl/kiwi.webp" alt="" style="--x:36%;--y:9%;--w:120px;--r:-20deg;--d:.6">
+        <img src="assets/img/fl/raspberry.webp" alt="" style="--x:70%;--y:68%;--w:84px;--r:16deg;--d:1">
+        <img src="assets/img/fl/apple-half.webp" alt="" style="--x:64%;--y:9%;--w:100px;--r:24deg;--d:.4">
+        <img class="blur" src="assets/img/fl/kiwi.webp" alt="" style="--x:-4%;--y:70%;--w:280px;--r:-16deg;--d:1.6">
       </div>
     </div>
 
+    <div class="hero__shots" aria-hidden="true">
+      <div class="hero__par">
+        <img class="shot shot--tall is-on" data-i="0" src="assets/img/hero-bottle.webp" width="860" height="1242" alt="">
+        <img class="shot" data-i="1" src="assets/img/fruit-pomegranate.webp" width="760" height="663" alt="">
+        <img class="shot shot--tall" data-i="2" src="assets/img/quince-bottle.webp" width="698" height="1100" alt="">
+        <img class="shot" data-i="3" src="assets/img/fruit-peach.webp" width="760" height="555" alt="">
+        <img class="shot" data-i="4" src="assets/img/fruit-apple.webp" width="760" height="528" alt="">
+      </div>
+    </div>
+
+    <div class="wrap hero__ui">
+      <div class="hero__copy">
+        <h1 class="sr">UCF, Ucar Konserv Fabriki və Ujar nar məhsulları</h1>
+        <div class="scenes">
+          <article class="scene is-on" data-i="0">
+            <p class="scene__k">Ujar | soyuq sıxılmış</p>
+            <h2 class="scene__t"><span>Nar şirəsi</span></h2>
+            <p class="scene__tag">Qırmızı, saf, azca turş.</p>
+            <p class="scene__d">Ucar narlarından sıxılır, şəkər əlavə edilmir. Narın öz dadı, öz rəngi.</p>
+            <ul class="scene__pills"><li>100% nar</li><li>Şəkərsiz</li><li>Soyuq sıxılmış</li></ul>
+            <p class="scene__v">750 ml <i>|</i> 1 L</p>
+          </article>
+          <article class="scene" data-i="1" aria-hidden="true">
+            <p class="scene__k">Ujar | donmuş seriya</p>
+            <h2 class="scene__t"><span>Nar dənələri</span></h2>
+            <p class="scene__tag">Mövsüm bitir, nar qalır.</p>
+            <p class="scene__d">Təmizlənmiş, dondurulmuş dənələr. Qatığa, salata, desertə birbaşa səpin.</p>
+            <ul class="scene__pills"><li>Yeməyə hazır</li><li>18°C şaxtada</li><li>Antioksidant</li></ul>
+            <p class="scene__v">454 q</p>
+          </article>
+          <article class="scene" data-i="2" aria-hidden="true">
+            <p class="scene__k">Afrodita | təbii şirə</p>
+            <h2 class="scene__t"><span>Heyva şirəsi</span></h2>
+            <p class="scene__tag">Qızılı, ətirli, yumşaq.</p>
+            <p class="scene__d">Yetişmiş heyvanın ətri və yumşaq turşməzəsi, şüşə butulkada.</p>
+            <ul class="scene__pills"><li>Təbii</li><li>Pasterizə</li><li>Şüşə qab</li></ul>
+            <p class="scene__v">1 L</p>
+          </article>
+          <article class="scene" data-i="3" aria-hidden="true">
+            <p class="scene__k">UCF | meyvə püreləri</p>
+            <h2 class="scene__t"><span>Şaftalı püresi</span></h2>
+            <p class="scene__tag">Məxməri, şirin, yay dadında.</p>
+            <p class="scene__d">Uşaq qidası, desert və içki istehsalı üçün rəngini qoruyan təbii püre.</p>
+            <ul class="scene__pills"><li>Homogen</li><li>Rəngi qorunur</li><li>Topdan</li></ul>
+            <p class="scene__v">Topdan satış</p>
+          </article>
+          <article class="scene" data-i="4" aria-hidden="true">
+            <p class="scene__k">UCF | quru meyvələr</p>
+            <h2 class="scene__t"><span>Alma qurusu</span></h2>
+            <p class="scene__tag">Xırtıldayan, turşməzə, il boyu.</p>
+            <p class="scene__d">Aşağı temperaturda qurudulmuş alma dilimləri, əlavə şəkər olmadan.</p>
+            <ul class="scene__pills"><li>Şəkərsiz</li><li>Xırtıldayan</li><li>Təbii</li></ul>
+            <p class="scene__v">Paket və topdan</p>
+          </article>
+        </div>
+      </div>
+
+      <aside class="build" aria-label="Sorğu qur">
+        <p class="build__h">Sorğunu qur <b id="bName">Nar şirəsi</b></p>
+        <div class="build__g">
+          <span>Kim üçün</span>
+          <div class="seg" data-name="who"><button class="is-on" type="button">Mağaza</button><button type="button">Topdan</button><button type="button">HoReCa</button></div>
+        </div>
+        <div class="build__g">
+          <span>Həcm</span>
+          <div class="seg" data-name="vol"><button type="button">Sınaq</button><button class="is-on" type="button">Aylıq</button><button type="button">İllik</button></div>
+        </div>
+        <div class="build__g">
+          <span>Çatdırılma</span>
+          <div class="seg" data-name="geo"><button class="is-on" type="button">Bakı</button><button type="button">Regionlar</button><button type="button">İxrac</button></div>
+        </div>
+        <div class="build__f">
+          <div class="step-n"><button type="button" data-d="-1" aria-label="Azalt"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button><output id="bQty">1</output><button type="button" data-d="1" aria-label="Artır"><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></button></div>
+          <button class="build__add" type="button" id="bAdd">Sorğuya əlavə et</button>
+        </div>
+        <p class="build__list" id="bList" hidden></p>
+      </aside>
+    </div>
+
+    <div class="hero__nav">
+      <button class="arr" type="button" data-d="-1" aria-label="Əvvəlki məhsul"><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button>
+      <div class="sw" role="tablist" aria-label="Məhsul seç">
+        <button class="sw__b is-on" role="tab" aria-selected="true" data-i="0" style="--c:#8e0f24" aria-label="Nar şirəsi"><img src="assets/img/hero-bottle.webp" alt=""></button>
+        <button class="sw__b" role="tab" aria-selected="false" data-i="1" style="--c:#9fd2ee" aria-label="Nar dənələri"><img src="assets/img/fl/aril1.webp" alt=""></button>
+        <button class="sw__b" role="tab" aria-selected="false" data-i="2" style="--c:#e9a62a" aria-label="Heyva şirəsi"><img src="assets/img/quince-bottle.webp" alt=""></button>
+        <button class="sw__b" role="tab" aria-selected="false" data-i="3" style="--c:#f29466" aria-label="Şaftalı püresi"><img src="assets/img/fl/peach-half.webp" alt=""></button>
+        <button class="sw__b" role="tab" aria-selected="false" data-i="4" style="--c:#b7cd72" aria-label="Alma qurusu"><img src="assets/img/fl/apple-half.webp" alt=""></button>
+      </div>
+      <button class="arr" type="button" data-d="1" aria-label="Növbəti məhsul"><svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></button>
+      <span class="hero__hint">Sürüşdürün</span>
+    </div>
+  </section>
+
+  <section class="hero-after">
     <div class="ticker" aria-hidden="true">
       <div class="ticker__track">
         <span>Nar şirəsi</span><i></i><span>Donmuş nar dənələri</span><i></i><span>Meyvə püreləri</span><i></i><span>Quru meyvələr</span><i></i><span>Meyvə xammalı</span><i></i><span>Soyuq sıxılmış</span><i></i>
