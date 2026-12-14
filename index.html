@@ -42,33 +42,61 @@
 
 <main id="main">
 
-  <!-- HERO -->
-  <section class="hero">
-    <div class="hero__panel">
+  <!-- HERO: canlı səhnə -->
+  <section class="hero" aria-roledescription="karusel" aria-label="UCF məhsulları">
+    <div class="hero__panel" id="stage" data-scene="0">
+      <canvas class="hero__seeds" id="seeds" aria-hidden="true"></canvas>
+      <div class="hero__word" aria-hidden="true">
+        <div class="hero__word-track"><span data-w="0">NAR</span><span data-w="1">DƏNƏ</span><span data-w="2">PÜRE</span><span data-w="3">ALMA</span></div>
+      </div>
+
       <div class="wrap hero__grid">
         <div class="hero__copy">
-          <p class="eyebrow eyebrow--light rv"><i class="seed" aria-hidden="true"></i>Ucar Konserv Fabriki, 1905-ci ildən</p>
-          <h1 class="hero__title rv">Ucarın narı.<br><em>Bir əsrlik ustalıq.</em></h1>
-          <p class="hero__lede rv">Azərbaycanın nar diyarında meyvə şirələri, püreləri, quru meyvələr və xammal istehsal edirik. <strong>Ujar</strong> isə narın ən saf dadını birbaşa süfrənizə gətirən brendimizdir.</p>
-          <div class="hero__actions rv">
-            <a class="btn btn--cream btn--lg" href="#mehsullar">Məhsullara baxın
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-6 6 6-6 6"/></svg></a>
-            <a class="btn btn--ghost-light btn--lg" href="#emekdasliq">Əməkdaşlığa başlayaq</a>
+          <h1 class="sr">UCF, Ucar Konserv Fabriki və Ujar nar məhsulları</h1>
+          <div class="scenes">
+            <article class="scene is-on" data-i="0">
+              <p class="scene__k"><img src="assets/img/ujar-logo-reversed.svg" alt="" width="11" height="20">Ujar | soyuq sıxılmış nar şirəsi</p>
+              <p class="scene__t"><span><span>Narın ən saf dadı,</span></span> <span><span><em>bir qurtumda.</em></span></span></p>
+              <p class="scene__d">Ucar narlarından sıxılmış, şəkərsiz, tamamilə təbii nar şirəsi.</p>
+              <a class="btn btn--cream btn--lg" href="#ujar">Ujar seriyası<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-6 6 6-6 6"/></svg></a>
+            </article>
+            <article class="scene" data-i="1" aria-hidden="true">
+              <p class="scene__k"><img src="assets/img/ujar-logo-reversed.svg" alt="" width="11" height="20">Ujar | donmuş nar dənələri</p>
+              <p class="scene__t"><span><span>Mövsüm bitir,</span></span> <span><span><em>nar qalır.</em></span></span></p>
+              <p class="scene__d">Təmizlənmiş, dondurulmuş dənələr. Açın, səpin, dadını çıxarın.</p>
+              <a class="btn btn--cream btn--lg" href="#ujar" tabindex="-1">Donmuş seriya<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-6 6 6-6 6"/></svg></a>
+            </article>
+            <article class="scene" data-i="2" aria-hidden="true">
+              <p class="scene__k">UCF | meyvə püreləri</p>
+              <p class="scene__t"><span><span>Şaftalının yumşaqlığı,</span></span> <span><span><em>bir qaşıqda.</em></span></span></p>
+              <p class="scene__d">Uşaq qidası, desert və içki istehsalı üçün təbii meyvə püreləri.</p>
+              <a class="btn btn--cream btn--lg" href="#mehsullar" tabindex="-1">Məhsul istiqamətləri<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-6 6 6-6 6"/></svg></a>
+            </article>
+            <article class="scene" data-i="3" aria-hidden="true">
+              <p class="scene__k">UCF | quru meyvələr</p>
+              <p class="scene__t"><span><span>Bağın xırtıltısı,</span></span> <span><span><em>il boyu.</em></span></span></p>
+              <p class="scene__d">Aşağı temperaturda qurudulmuş alma və digər meyvələr, əlavə şəkər olmadan.</p>
+              <a class="btn btn--cream btn--lg" href="#mehsullar" tabindex="-1">Məhsul istiqamətləri<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-6 6 6-6 6"/></svg></a>
+            </article>
           </div>
-          <dl class="hero__stats rv">
-            <div><dt><span data-count="1905">1905</span></dt><dd>təməl ili</dd></div>
-            <div><dt><span data-count="120">120</span>+</dt><dd>il emal təcrübəsi</dd></div>
-            <div><dt><span data-count="4">4</span></dt><dd>məhsul istiqaməti</dd></div>
-          </dl>
         </div>
 
-        <div class="hero__visual">
-          <div class="hero__halo" aria-hidden="true"></div>
-          <img class="hero__bottle" src="assets/img/hero-bottle.webp" width="860" height="1242" alt="Ujar soyuq sıxılmış nar şirəsi şüşə butulkada, ətrafında təzə narlar">
-          <div class="chip chip--a"><b>100%</b> nar şirəsi</div>
-          <div class="chip chip--b"><b>Şəkərsiz</b> soyuq sıxılmış</div>
-          <div class="chip chip--c"><img src="assets/img/ujar-logo.svg" alt="" width="14" height="25"> Ujar seriyası</div>
+        <div class="hero__stage" id="stageImgs">
+          <div class="hero__plate" aria-hidden="true"></div>
+          <div class="hero__par">
+            <img class="shot shot--bottle is-on" data-i="0" src="assets/img/hero-bottle.webp" width="860" height="1242" alt="Ujar nar şirəsi butulkası, ətrafında narlar">
+            <img class="shot" data-i="1" src="assets/img/fruit-pomegranate.webp" width="760" height="663" alt="Kəsilmiş nar və dənələri" fetchpriority="low">
+            <img class="shot" data-i="2" src="assets/img/fruit-peach.webp" width="760" height="555" alt="Yetişmiş şaftalılar" fetchpriority="low">
+            <img class="shot" data-i="3" src="assets/img/fruit-apple.webp" width="760" height="528" alt="Yaşıl və qırmızı almalar" fetchpriority="low">
+          </div>
         </div>
+      </div>
+
+      <div class="wrap hero__tabs" role="tablist" aria-label="Məhsul seç">
+        <button class="tab is-on" role="tab" aria-selected="true" data-i="0"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16"/><circle class="ring" cx="18" cy="18" r="16"/></svg>Nar şirəsi</button>
+        <button class="tab" role="tab" aria-selected="false" data-i="1"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16"/><circle class="ring" cx="18" cy="18" r="16"/></svg>Nar dənələri</button>
+        <button class="tab" role="tab" aria-selected="false" data-i="2"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16"/><circle class="ring" cx="18" cy="18" r="16"/></svg>Pürelər</button>
+        <button class="tab" role="tab" aria-selected="false" data-i="3"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16"/><circle class="ring" cx="18" cy="18" r="16"/></svg>Quru meyvə</button>
       </div>
     </div>
 
@@ -97,12 +125,6 @@
         <h2 class="h2 rv">Bir fabrik, bir əsr, <em>Ucarın bütün ləzzəti</em></h2>
         <p class="lead rv">Ucar Konserv Fabriki (UCF) konservləşdirmə və şirə emalı sahəsində ölkənin və regionun inkişaf edən zavodlarındandır.</p>
         <p class="rv">Zavodun əsası 1905-ci ildə Ucarda biyan kökünün emalı və tədarükü üçün qoyulub, 1956-cı ildə isə konserv zavoduna çevrilib. Bu gün eyni torpaqda, eyni bağların meyvəsindən müasir avadanlıqla şirə, püre, quru meyvə və xammal hazırlayırıq.</p>
-
-        <ol class="years rv" aria-label="Tarixçə">
-          <li><b>1905</b><span>Ucarda biyan kökünün emalı üçün zavodun əsası qoyulur</span></li>
-          <li><b>1956</b><span>Müəssisə konserv zavoduna çevrilir</span></li>
-          <li><b>Bu gün</b><span>Şirə, püre, quru meyvə, xammal və Ujar nar seriyası</span></li>
-        </ol>
       </div>
     </div>
   </section>
@@ -209,11 +231,7 @@
         <ul class="uses rv" aria-label="İstifadə yerləri">
           <li>Qatıq</li><li>Səhər yeməyi</li><li>Salat</li><li>Desert</li><li>Smoothie</li><li>Kokteyl</li>
         </ul>
-        <div class="frozen__facts rv">
-          <div><b>18°C</b><span>şaxtada saxlayın</span></div>
-          <div><b>0 q</b><span>əlavə şəkər</span></div>
-          <div><b>Hazır</b><span>təmizlənmiş, yuyulmuş</span></div>
-        </div>
+        <p class="frozen__note rv">18°C şaxtada saxlayın. Əlavə şəkər yoxdur, dənələr təmizlənib yuyulub.</p>
       </div>
       <div class="frozen__media" aria-hidden="false">
         <figure class="polaroid polaroid--a rv"><img src="assets/img/frozen-arils-bowl.webp" width="380" height="470" loading="lazy" alt="Kasada donmuş nar dənələri"></figure>
