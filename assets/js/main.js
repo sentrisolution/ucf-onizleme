@@ -121,7 +121,7 @@
     var colors = ['#8e0f24', '#a6d6ef', '#e9a62a', '#f29466', '#b7cd72'];
     var names = ['Nar şirəsi', 'Nar dənələri', 'Heyva şirəsi', 'Şaftalı püresi', 'Alma qurusu'];
     var reduceM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var N = scenes.length, cur = 0, busy = false, timer = null, paused = false, DUR = 7000;
+    var N = scenes.length, cur = 0, busy = false, timer = null, paused = false, DUR = 6000;
     words[0].classList.add('is-on'); groups[0].classList.add('is-on');
 
     function setOn(list, i, prev) {
@@ -152,13 +152,19 @@
       // mətn rəngi örtük enəndə dəyişsin
       setTimeout(function () { hero.dataset.scene = cur; }, 380);
     }
-    function restart() { clearInterval(timer); if (!reduceM) timer = setInterval(function () { if (!paused && !document.hidden) go(cur + 1); }, DUR); }
+    function restart() { clearInterval(timer); timer = setInterval(function () { if (!paused && !document.hidden) go(cur + 1); }, DUR); }
     restart();
 
     sws.forEach(function (b, k) { b.addEventListener('click', function () { go(k); restart(); }); });
     $('.arr').forEach(function (a) { a.addEventListener('click', function () { go(cur + (+a.dataset.d)); restart(); }); });
-    hero.addEventListener('mouseenter', function () { paused = true; });
-    hero.addEventListener('mouseleave', function () { paused = false; });
+    /* yalnız sorğu paneli ilə işləyəndə dayansın */
+    var build = hero.querySelector('.build');
+    if (build) {
+      build.addEventListener('mouseenter', function () { paused = true; });
+      build.addEventListener('mouseleave', function () { paused = build.contains(document.activeElement); });
+      build.addEventListener('focusin', function () { paused = true; });
+      build.addEventListener('focusout', function () { setTimeout(function () { paused = build.contains(document.activeElement) || build.matches(':hover'); }, 0); });
+    }
     hero.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowRight') { go(cur + 1); restart(); }
       if (e.key === 'ArrowLeft') { go(cur - 1); restart(); }
