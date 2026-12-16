@@ -1,12 +1,23 @@
 (function () {
   var doc = document.documentElement, body = document.body;
+  var EN = (doc.lang || '').slice(0, 2) === 'en';
+  var API = window.UCF || null; // PHP versiyada formlar serverə göndərilir
+  var T = EN ? {
+    sendErr: 'Something went wrong. Please try again or call us.',
+    menuClose: 'Close menu', menuOpen: 'Open menu', subDone: 'Thank you, you are subscribed!',
+    batch: 'batch', added: 'Added', add: 'Add to request', inReq: function (n) { return n + (n === 1 ? ' product' : ' products') + ' in your request.'; }, finish: 'Complete request'
+  } : {
+    sendErr: 'Xəta baş verdi. Yenidən cəhd edin və ya bizə zəng edin.',
+    menuClose: 'Menyunu bağla', menuOpen: 'Menyunu aç', subDone: 'Təşəkkürlər, abunə oldunuz!',
+    batch: 'partiya', added: 'Əlavə olundu', add: 'Sorğuya əlavə et', inReq: function (n) { return 'Sorğuda ' + n + ' məhsul.'; }, finish: 'Sorğunu tamamla'
+  };
 
   /* Mobil menyu */
   var burger = document.getElementById('burger'), nav = document.getElementById('nav');
   function setMenu(open) {
     nav.classList.toggle('is-open', open);
     burger.setAttribute('aria-expanded', open ? 'true' : 'false');
-    burger.setAttribute('aria-label', open ? 'Menyunu bağla' : 'Menyunu aç');
+    burger.setAttribute('aria-label', open ? T.menuClose : T.menuOpen);
     body.style.overflow = open ? 'hidden' : '';
   }
   burger.addEventListener('click', function () { setMenu(!nav.classList.contains('is-open')); });
@@ -81,9 +92,13 @@
     Object.keys(map).forEach(function (id) { sio.observe(document.getElementById(id)); });
   }
 
-  /* Əməkdaşlıq forması (ön izləmə: server hələ qoşulmayıb) */
+  /* Əməkdaşlıq forması (statik ön izləmədə yalnız təşəkkür mesajı göstərir) */
+  function post(url, data) {
+    return fetch(url, { method: 'POST', body: data, credentials: 'same-origin', headers: { 'X-Requested-With': 'fetch' } })
+      .then(function (r) { return r.json().catch(function () { return { ok: false }; }); });
+  }
   var form = document.getElementById('form');
-  form.addEventListener('submit', function (e) {
+  if (form) form.addEventListener('submit', function (e) {
     e.preventDefault();
     var ok = true;
     ['name', 'phone'].forEach(function (n) {
@@ -92,23 +107,33 @@
       if (bad && ok) { f.focus(); ok = false; }
     });
     if (!ok) return;
-    form.querySelector('.form__ok').hidden = false;
-    form.querySelector('button[type=submit]').disabled = true;
+    var btn = form.querySelector('button[type=submit]'), okEl = form.querySelector('.form__ok'), errEl = form.querySelector('.form__err');
+    var done = function () { okEl.hidden = false; if (errEl) errEl.hidden = true; btn.disabled = true; };
+    if (!API) { done(); return; }
+    btn.disabled = true;
+    post(API.send, new FormData(form)).then(function (res) {
+      if (res.ok) { done(); form.reset(); return; }
+      btn.disabled = false;
+      if (errEl) { errEl.textContent = res.error || T.sendErr; errEl.hidden = false; }
+    }).catch(function () {
+      btn.disabled = false;
+      if (errEl) { errEl.textContent = T.sendErr; errEl.hidden = false; }
+    });
   });
-  form.addEventListener('input', function (e) {
+  if (form) form.addEventListener('input', function (e) {
     var fld = e.target.closest('.field');
     if (fld) fld.classList.remove('is-err');
   });
 
   /* Abunə */
   var news = document.getElementById('news');
-  news.addEventListener('submit', function (e) {
+  if (news) news.addEventListener('submit', function (e) {
     e.preventDefault();
-    var inp = news.querySelector('input');
+    var inp = news.querySelector('input[type=email]');
     if (!/^\S+@\S+\.\S+$/.test(inp.value)) { inp.focus(); return; }
-    news.classList.add('is-done');
-    inp.value = '';
-    inp.placeholder = 'Təşəkkürlər, abunə oldunuz!';
+    var fin = function () { news.classList.add('is-done'); inp.value = ''; inp.placeholder = T.subDone; };
+    if (!API) { fin(); return; }
+    post(API.sub, new FormData(news)).then(function (res) { if (res.ok) fin(); else inp.focus(); });
   });
 
 
@@ -118,10 +143,12 @@
     if (!hero) return;
     var $ = function (s) { return hero.querySelectorAll(s); };
     var scenes = $('.scene'), shots = $('.shot'), words = $('.hero__word span'), groups = $('.flg'), sws = $('.sw__b'), drip = hero.querySelector('.hero__drip');
-    var colors = ['#8e0f24', '#a6d6ef', '#e9a62a', '#f29466', '#b7cd72'];
-    var names = ['Nar şirəsi', 'Nar dənələri', 'Heyva şirəsi', 'Şaftalı püresi', 'Alma qurusu'];
+    var colors = Array.prototype.map.call(sws, function (b) { return b.dataset.bg || getComputedStyle(b).getPropertyValue('--c').trim(); });
+    var names = Array.prototype.map.call(sws, function (b) { return b.getAttribute('aria-label'); });
     var reduceM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var N = scenes.length, cur = 0, busy = false, timer = null, paused = false, DUR = 6000;
+    var N = scenes.length, cur = 0, busy = false, timer = null, paused = false;
+    var DUR = hero.dataset.autoplay !== undefined ? +hero.dataset.autoplay * 1000 : 6000;
+    if (!N) return;
     words[0].classList.add('is-on'); groups[0].classList.add('is-on');
 
     function setOn(list, i, prev) {
@@ -135,7 +162,7 @@
       setOn(scenes, cur, prev); setOn(shots, cur, prev); setOn(words, cur, -1); setOn(groups, cur, -1);
       scenes.forEach(function (s, k) { s.setAttribute('aria-hidden', k === cur ? 'false' : 'true'); });
       sws.forEach(function (b, k) { b.classList.toggle('is-on', k === cur); b.setAttribute('aria-selected', k === cur ? 'true' : 'false'); });
-      document.getElementById('bName').textContent = names[cur];
+      var bn = document.getElementById('bName'); if (bn) bn.textContent = names[cur];
       var done = function () {
         hero.dataset.scene = cur;
         hero.style.backgroundColor = '';
@@ -152,7 +179,7 @@
       // mətn rəngi örtük enəndə dəyişsin
       setTimeout(function () { hero.dataset.scene = cur; }, 380);
     }
-    function restart() { clearInterval(timer); timer = setInterval(function () { if (!paused && !document.hidden) go(cur + 1); }, DUR); }
+    function restart() { clearInterval(timer); if (!DUR || N < 2) return; timer = setInterval(function () { if (!paused && !document.hidden) go(cur + 1); }, DUR); }
     restart();
 
     sws.forEach(function (b, k) { b.addEventListener('click', function () { go(k); restart(); }); });
@@ -205,18 +232,20 @@
     hero.querySelectorAll('.step-n button').forEach(function (b) {
       b.addEventListener('click', function () { qty = Math.max(1, Math.min(99, qty + (+b.dataset.d))); document.getElementById('bQty').textContent = qty; });
     });
-    document.getElementById('bAdd').addEventListener('click', function () {
+    var bAdd = document.getElementById('bAdd');
+    if (bAdd) bAdd.addEventListener('click', function () {
       var pick = function (n) { return hero.querySelector('.seg[data-name="' + n + '"] .is-on').textContent; };
-      cart.push(names[cur] + ' (' + qty + ' partiya, ' + pick('who') + ', ' + pick('vol') + ', ' + pick('geo') + ')');
+      cart.push(names[cur] + ' (' + qty + ' ' + T.batch + ', ' + pick('who') + ', ' + pick('vol') + ', ' + pick('geo') + ')');
       var list = document.getElementById('bList');
       list.hidden = false;
-      list.innerHTML = 'Sorğuda ' + cart.length + ' məhsul. <a href="#emekdasliq">Sorğunu tamamla</a>';
+      list.innerHTML = T.inReq(cart.length) + ' <a href="#emekdasliq">' + T.finish + '</a>';
       var msg = document.querySelector('#form textarea');
       if (msg) msg.value = cart.join('\n');
-      this.textContent = 'Əlavə olundu';
-      var btn = this; setTimeout(function () { btn.textContent = 'Sorğuya əlavə et'; }, 1400);
+      this.textContent = T.added;
+      var btn = this; setTimeout(function () { btn.textContent = T.add; }, 1400);
     });
   })();
 
-  document.getElementById('yr').textContent = new Date().getFullYear();
+  var yr = document.getElementById('yr');
+  if (yr) yr.textContent = new Date().getFullYear();
 })();
