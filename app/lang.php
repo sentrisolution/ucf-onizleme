@@ -34,7 +34,6 @@ const STR = [
     'Əvvəlki məhsul' => 'Previous product',
     'Növbəti məhsul' => 'Next product',
     'Məhsul seç' => 'Choose a product',
-    'Sürüşdürün' => 'Swipe',
     'İstifadə yerləri' => 'Ways to use',
     'E-poçt ünvanı' => 'Email address',
     'E-poçt ünvanınız' => 'Your email address',

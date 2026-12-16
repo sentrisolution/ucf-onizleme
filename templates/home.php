@@ -91,7 +91,6 @@ $autoplay = max(0, (int)setting('hero_autoplay', '6'));
 <?php endforeach; ?>
       </div>
       <button class="arr" type="button" data-d="1" aria-label="<?= e(t('Növbəti məhsul')) ?>"><svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></button>
-      <span class="hero__hint"><?= e(t('Sürüşdürün')) ?></span>
     </div>
   </section>
 <?php endif; ?>
